@@ -1,0 +1,22 @@
+Datathon
+
+problem statement : 
+Intelligent conversational AI for KSP crime database
+
+
+Significance:
+i) State crime records we get the data from 1100 KSP like FIR registration, and more cases.
+
+
+Challenge:
+We have to design and develop an intelligent conversational AI and crime analytics platform that enables investigators, analysts, and policymakers to interact with the state crime database using Natural language queries, while also providing advanced analytical capabilities grounded in criminology and sociological insights.
+
+Excepted Solution:
+It should enable users to discover hidden relationships between crimes,offenders, victims and locations and socio-economic patterns, support investigative decision making, and provide predictive and preventinve insights to strengthen proactive law enforcement.
+
+The platform should go beyond simple data retrieval and enable:
+-> Crime pattern discovery
+-> Criminal neetwork analysis;
+-> Socio-demographic crime insights;
+-> Behavourial and criminological profiling
+-> Proactive crime prevention intellligencef

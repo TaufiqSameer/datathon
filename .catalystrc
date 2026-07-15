@@ -1,0 +1,30 @@
+{
+  "defaults": {
+    "project": 1,
+    "env": 1
+  },
+  "actives": {
+    "project": 1,
+    "env": 1
+  },
+  "projects": [
+    {
+      "idx": 1,
+      "id": "45023000000027001",
+      "name": "problem1",
+      "domain": {
+        "id": "50044045263",
+        "name": "problem1-60074749273.development"
+      },
+      "timezone": "Asia/Kolkata",
+      "env": [
+        {
+          "idx": 1,
+          "id": "60074749273",
+          "name": "Development",
+          "type": 3
+        }
+      ]
+    }
+  ]
+}

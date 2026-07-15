@@ -1,0 +1,12 @@
+{
+  "client": {
+    "source": "front",
+    "plugin": "zcatalyst-cli-plugin-react"
+  },
+  "appsail": [
+    {
+      "source": ".",
+      "name": "AppSail"
+    }
+  ]
+}
