@@ -14,6 +14,7 @@ SessionLocal = sessionmaker(
     bind=engine
 )
 Base = declarative_base()
+import app.db.models
 
 
 def get_db():
