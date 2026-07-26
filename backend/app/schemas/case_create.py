@@ -23,3 +23,6 @@ class CaseCreate(BaseModel):
 class CaseResponse(CaseCreate):
     id: int
     model_config = ConfigDict(from_attributes=True)
+    
+class CaseUpdate(CaseCreate):
+    pass
