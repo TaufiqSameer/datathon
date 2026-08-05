@@ -2,9 +2,9 @@ from fastapi import APIRouter, Depends,status,Response
 from sqlalchemy.orm import Session
 
 from app.db.database import get_db
-from app.schemas.case_create import CaseCreate, CaseResponse
+from app.schemas.case_create import CaseCreate, CaseResponse,CaseListResponse
 from app.services.case_service import CaseService,CaseUpdate
-from typing import List
+from typing import List,Optional
 router = APIRouter(
     prefix="/cases",
     tags=["Cases"],
@@ -17,12 +17,25 @@ def create_case(
 ):
     return CaseService.create_case(db, case)
 
-@router.get("/", response_model=List[CaseResponse])
+from typing import Optional
+
+@router.get("/", response_model=CaseListResponse)
 def get_all_cases(
+    fir_number: Optional[str] = None,
+    police_station_id: Optional[int] = None,
+    case_status_id: Optional[int] = None,
+    page: int = 1,
+    limit: int = 10,
     db: Session = Depends(get_db),
 ):
-    return CaseService.get_all_cases(db)
-
+    return CaseService.get_all_cases(
+        db,
+        fir_number,
+        police_station_id,
+        case_status_id,
+        page,
+        limit,
+    )
 @router.get("/{case_id}", response_model=CaseResponse)
 def get_case(
     case_id: int,

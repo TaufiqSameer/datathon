@@ -2,7 +2,7 @@ from datetime import date,datetime;
 from typing import Optional;
 
 from pydantic import BaseModel,ConfigDict;
-
+from typing import List
 class CaseCreate(BaseModel):
     fir_number: str
     crime_registered_date: date
@@ -23,6 +23,12 @@ class CaseCreate(BaseModel):
 class CaseResponse(CaseCreate):
     id: int
     model_config = ConfigDict(from_attributes=True)
-    
+
+class CaseListResponse(BaseModel):
+    total: int
+    page: int
+    limit: int
+    items: List[CaseResponse]
+
 class CaseUpdate(CaseCreate):
     pass

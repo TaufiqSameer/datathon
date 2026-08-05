@@ -1,8 +1,8 @@
 from sqlalchemy.orm import Session
 
 from app.repositories.case_repository import CaseRepository
-from app.schemas.case_create import CaseCreate,CaseUpdate
-from typing import List;
+from app.schemas.case_create import CaseCreate,CaseUpdate,CaseListResponse
+from typing import List,Optional;
 from fastapi import HTTPException,status
 class CaseService:
 
@@ -13,8 +13,29 @@ class CaseService:
     ):
         return CaseRepository.create(db, case)
     @staticmethod
-    def get_all_cases(db: Session) -> List:
-        return CaseRepository.get_all(db)
+    def get_all_cases(
+        db: Session,
+        fir_number: Optional[str] = None,
+        police_station_id: Optional[int] = None,
+        case_status_id: Optional[int] = None,
+        page: int = 1,
+        limit: int = 10,
+    ):
+        total, items = CaseRepository.get_all(
+            db,
+            fir_number,
+            police_station_id,
+            case_status_id,
+            page,
+            limit,
+        )
+
+        return CaseListResponse(
+            total=total,
+            page=page,
+            limit=limit,
+            items=items,
+        )
     
     @staticmethod
     def get_case(db : Session,case_id : int):

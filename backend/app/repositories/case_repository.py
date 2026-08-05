@@ -2,7 +2,7 @@ from sqlalchemy.orm import Session
 
 from app.db.models.case_master import CaseMaster
 from app.schemas.case_create import CaseCreate,CaseUpdate
-from typing import List
+from typing import List,Optional
 
 class CaseRepository:
 
@@ -19,8 +19,39 @@ class CaseRepository:
         return db_case
     
     @staticmethod
-    def get_all(db : Session) -> List[CaseMaster]:
-        return db.query(CaseMaster).all()
+    def get_all(
+        db: Session,
+        fir_number: Optional[str] = None,
+        police_station_id: Optional[int] = None,
+        case_status_id: Optional[int] = None,
+        page: int = 1,
+        limit: int = 10
+    ):
+        query = db.query(CaseMaster)
+
+        if fir_number:
+            query = query.filter(
+                CaseMaster.fir_number == fir_number
+            )
+
+        if police_station_id:
+            query = query.filter(
+                CaseMaster.police_station_id == police_station_id
+            )
+
+        if case_status_id:
+            query = query.filter(
+                CaseMaster.case_status_id == case_status_id
+            )
+
+        
+        offset = (page - 1) * limit
+
+        total = query.count()
+
+        items = query.offset(offset).limit(limit).all()
+
+        return total, items
     
     @staticmethod
     def get_by_id(db : Session,case_id : int)->CaseMaster | None :
