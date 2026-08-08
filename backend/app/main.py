@@ -6,9 +6,11 @@ app = FastAPI(
     title=settings.app_name,
     version="1.0.0",
 )
+from app.api.routes.analytics import router as analytics_router
 
 app.include_router(case_router)
 app.include_router(routes)
+app.include_router(analytics_router)
 @app.get("/")
 def root():
     return {"message": "datathon api"}
